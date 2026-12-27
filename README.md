@@ -21,7 +21,10 @@ on the cellular side.
 
 ## Requirements
 
-- genmon 2.0.4 or newer (tested with 2.0.7), Python 3.9+
+- genmon 2.0.4 or newer (tested with 2.0.7)
+- Python 3.10 or newer. genmon itself still runs on 3.9, but this add-on doesn't. On
+  Raspberry Pi OS bullseye (Python 3.9), upgrade to bookworm or newer first. On 3.9 the
+  add-on exits with a message in `genmodbusproxy_console.log` in genmon's log folder.
 - pyserial (genmon already installs it)
 
 ## Install

@@ -27,6 +27,12 @@ import sys
 import threading
 import time
 
+if sys.version_info < (3, 10):
+    sys.stderr.write("genmodbusproxy requires Python 3.10 or newer (found %s). "
+                     "Raspberry Pi OS bookworm or newer ships a supported version.\n"
+                     % sys.version.split()[0])
+    sys.exit(2)
+
 try:
     import serial
 except ImportError:
