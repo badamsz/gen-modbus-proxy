@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommitsDisabled",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "America/New_York",
+  "schedule": ["before 6am on saturday"],
+  "labels": ["dependencies"],
+  "dependencyDashboard": true,
+  "pip_requirements": {
+    "managerFilePatterns": ["/(^|/)requirements(-[a-z]+)?\\.txt$/"]
+  },
+  "packageRules": [
+    {
+      "description": "Runtime range in requirements.txt stays loose; genmon's own environment provides pyserial",
+      "matchFileNames": ["requirements.txt"],
+      "rangeStrategy": "widen"
+    },
+    {
+      "description": "Group and automerge GitHub Actions minor/patch/digest updates once CI passes",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "groupName": "GitHub Actions",
+      "automerge": true
+    },
+    {
+      "description": "Automerge test-only dependency patches once CI passes",
+      "matchFileNames": ["requirements-dev.txt"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    }
+  ]
+}
