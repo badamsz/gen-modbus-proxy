@@ -17,7 +17,7 @@ file-record reads (function 0x14), and writes from the app (remote start, exerci
 all work. Frames with bad CRCs are dropped and the stream resyncs.
 
 Tested with an RS-232 Mobile Link cellular monitor on a liquid-cooled Evolution
-controller, using a [PintSize.Me Molex to USB converter](https://pintsize.me/store/ols/products/molex-to-usb-converter/v/GENUMLX)
+controller (Mobile Link app online while genmon keeps running), using a [PintSize.Me Molex to USB converter](https://pintsize.me/store/ols/products/molex-to-usb-converter/v/GENUMLX)
 (FTDI FT230X) on the cellular side. The monitor needs a remapped cable and a ground
 connection to talk to the adapter. See [Wiring](#wiring).
 
@@ -212,6 +212,16 @@ What to look for:
 - Both sides can write. The cellular app and genmon's **Sync Time** will both set the
   controller clock. Pick one, or set `cellular_allow_writes = False` to make the cellular
   side read-only (its writes get a Modbus "illegal function" reply).
+- Logging is light: one stats line every `stats_interval` seconds (default 600), plus a
+  line for each warning. The log rotates at 1 MB with 3 old copies, so it never uses more
+  than about 4 MB. On an SD card, log2ram (or similar) keeps `/var/log` in RAM and writes
+  it to the card once a day; with that, even `stats_interval = 60` adds only about 200 KB
+  a day to the card. Leave `debug_frames` off except during bring-up: it logs every frame
+  from both sides, many times a second.
+- When working inside the generator for the wiring, set the controller to **Off** first,
+  and check it's back in **Auto** when you're done. A disturbed lead on the E-stop circuit
+  logs E-Stop alarms (code 2800) and leaves the controller in Off, so it won't start in an
+  outage. genmon's status page and the Mobile Link app both show the switch position.
 - The add-on doesn't show on genmon's web Add-Ons page. That list is built into genmon
   (`genmonlib/genservsettings.py`), so it would need an upstream change. Configure it
   with genloader.conf and genmodbusproxy.conf.
