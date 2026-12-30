@@ -16,7 +16,7 @@ unchanged, so the cellular monitor sees the real controller. Status reads, log a
 file-record reads (function 0x14), and writes from the app (remote start, exercise, time)
 all work. Frames with bad CRCs are dropped and the stream resyncs.
 
-Tested with a [Generac-Connectivity-Cellular-Accessory](https://www.generacpowerproducts.com/Parts/Connectivity/Generac-Connectivity-Cellular-Accessory/p/G0072150) on a liquid-cooled Evolution
+Tested with a [Generac Connectivity Cellular Accessory](https://www.generacpowerproducts.com/Parts/Connectivity/Generac-Connectivity-Cellular-Accessory/p/G0072150) on a liquid-cooled Evolution
 controller (Mobile Link app online while genmon keeps running), using a [PintSize.Me Molex to USB converter](https://pintsize.me/store/ols/products/molex-to-usb-converter/v/GENUMLX)
 (FTDI FT230X) on the cellular side. The monitor needs a remapped cable and a ground
 connection to talk to the adapter. See [Wiring](#wiring).
