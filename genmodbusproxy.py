@@ -27,9 +27,9 @@ import sys
 import threading
 import time
 
-if sys.version_info < (3, 10):
-    sys.stderr.write("genmodbusproxy requires Python 3.10 or newer (found %s). "
-                     "Raspberry Pi OS bookworm or newer ships a supported version.\n"
+# Same minimum as genmon 2.x. Raise it only when genmon does.
+if sys.version_info < (3, 9):
+    sys.stderr.write("genmodbusproxy requires Python 3.9 or newer (found %s).\n"
                      % sys.version.split()[0])
     sys.exit(2)
 

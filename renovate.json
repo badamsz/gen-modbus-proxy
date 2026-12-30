@@ -14,6 +14,12 @@
   },
   "packageRules": [
     {
+      "description": "Keep the Python 3.9 CI job on ubuntu-24.04; newer Ubuntu runners have no 3.9 builds",
+      "matchDepTypes": ["github-runner"],
+      "matchPackageNames": ["ubuntu"],
+      "enabled": false
+    },
+    {
       "description": "Runtime range in requirements.txt stays loose; genmon's own environment provides pyserial",
       "matchFileNames": ["requirements.txt"],
       "rangeStrategy": "widen"

@@ -24,9 +24,8 @@ connection to talk to the adapter. See [Wiring](#wiring).
 ## Requirements
 
 - genmon 2.0.4 or newer (tested with 2.0.7)
-- Python 3.10 or newer. genmon itself still runs on 3.9, but this add-on doesn't. On
-  Raspberry Pi OS bullseye (Python 3.9), upgrade to bookworm or newer first. On 3.9 the
-  add-on exits with a message in `genmodbusproxy_console.log` in genmon's log folder.
+- Python 3.9 or newer, the same minimum as genmon 2.x, so it runs on Raspberry Pi OS
+  bullseye. Support follows genmon: when genmon drops a Python version, this add-on can too.
 - pyserial (genmon already installs it)
 
 ## Install

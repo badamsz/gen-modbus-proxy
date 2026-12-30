@@ -7,12 +7,18 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        # Python 3.10 is the minimum (Raspberry Pi OS bookworm ships 3.11)
-        python-version: ["3.10", "3.12", "3.14"]
+        # Minimum follows genmon 2.x: Python 3.9 (Raspberry Pi OS bullseye).
+        # Drop 3.9 here only when genmon drops it.
+        python-version: ["3.11", "3.14"]
+        os: [ubuntu-latest]
+        include:
+          # ubuntu-latest (26.04) has no Python 3.9 builds
+          - python-version: "3.9"
+            os: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
