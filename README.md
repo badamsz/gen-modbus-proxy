@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="gen-modbus-proxy" width="430">
+  </picture>
+</p>
+
 # gen-modbus-proxy
 
 A [genmon](https://github.com/jgyates/genmon) add-on that lets genmon and a Generac
